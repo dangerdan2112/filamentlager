@@ -39,15 +39,21 @@ Ohne Abgleich speichert jedes Gerät seine eigenen Daten. Damit alle Geräte das
 
 Die App legt in deinem GitHub-Konto einen geheimen Gist mit dem Namen `filamentlager.json` an und gleicht ihn automatisch ab. Geheim bedeutet: Er ist nicht auffindbar, aber wer den genauen Link kennt, kann ihn lesen. Der Token bleibt nur auf dem jeweiligen Gerät gespeichert. Wenn der Token abläuft, erzeugst du einfach einen neuen und trägst ihn ein.
 
-## 5. Bestellungen per Screenshot auslesen (optional)
+## 5. Bestellungen per Screenshot einbuchen
 
-Das Auslesen erledigt Claude über die Anthropic-API. Dafür brauchst du einen eigenen API-Schlüssel. Er ist unabhängig von einem Claude-Abo und wird nach Verbrauch abgerechnet.
+Tippe auf **Einbuchen** und wähle einen oder mehrere Screenshots der Bestellbestätigung oder Rechnung. Die App erkennt Shop, Datum, Versand, Gesamtbetrag und die einzelnen Positionen mit Material, Farbe, Menge und Preis. Mehrfachpacks wie „4er Pack“ werden in einzelne Rollen aufgeteilt. Vorhandene Artikel werden aufgestockt. Du prüfst die Liste kurz und buchst alles mit einem Tipp ein.
 
-1. Auf [console.anthropic.com](https://console.anthropic.com) ein Konto anlegen und unter **Billing** etwas Guthaben aufladen.
-2. Unter **API Keys** auf **Create Key** klicken und den Schlüssel kopieren. Er beginnt mit `sk-ant-`.
-3. In der App: **Zahnrad**, dann den Schlüssel bei **API-Schlüssel** einfügen und auf **Schlüssel sichern** tippen.
+- **Kostenlos (Standard):** Die Texterkennung läuft direkt auf deinem Gerät. Beim ersten Mal lädt sie etwa 5 MB, danach funktioniert sie auch offline. Sie ist nicht perfekt, kontrolliere vor allem Preise, Mengen und Farben. Unter „Erkannten Text anzeigen“ siehst du, was gelesen wurde.
+- **Genauer (optional):** Mit einem API-Schlüssel von [console.anthropic.com](https://console.anthropic.com) liest Claude die Screenshots aus. Schlüssel im Zahnrad-Menü eintragen. Eine Bestellung kostet meist wenige Cent, getrennt von einem Claude-Abo.
 
-Eine ausgelesene Bestellung kostet meist wenige Cent. Der Schlüssel bleibt nur auf dem jeweiligen Gerät gespeichert und wird nicht über GitHub abgeglichen.
+## 6. Verbrauch aus der Druckdatei abbuchen
+
+Tippe auf das **Ebenen-Symbol** (oder im Tab **Verbrauch** auf **Druck abbuchen**) und öffne die Druckdatei aus dem Slicer. Am PC kannst du die Datei auch einfach ins Fenster ziehen.
+
+- **Bambu Studio:** nach dem Slicen das Projekt speichern (.3mf) oder die geslicte Plattendatei (.gcode.3mf) exportieren.
+- **Anycubic Slicer, Orca, PrusaSlicer, Cura:** die exportierte .gcode-Datei.
+
+Die App liest aus, wie viel Gramm von jeder Farbe gebraucht werden, schlägt die passende Rolle vor (nach Material und Farbe), zeigt den Rest danach und die Kosten des Drucks. Bei mehreren Druckplatten wählst du die Platte. Bei einem abgebrochenen Druck trägst du ein, wie viel Prozent fertig wurden. Alle Drucke mit Gramm und Kosten stehen im Tab **Verbrauch**.
 
 ## Neue Version einspielen
 

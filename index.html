@@ -99,7 +99,7 @@ h1{font-size:34px;font-weight:700;letter-spacing:-.025em}
 .chev{width:14px;height:14px;color:var(--gray)}
 .lfoot{padding:4px 16px}
 .lfoot button{border:0;background:none;color:var(--blue);font-size:16px;min-height:44px;padding:0}
-.dot{width:14px;height:14px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgb(0 0 0 / .14)}
+.dot{width:14px;height:14px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px light-dark(rgb(0 0 0 / .14),rgb(255 255 255 / .35))}
 /* Sections */
 .sec{margin:0 0 30px}
 .sech{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;margin:0 2px 12px}
@@ -240,12 +240,21 @@ th{font-size:13px;color:var(--mut);font-weight:500;border-top:0}
 .tot span{color:var(--mut);font-size:15px}
 .tot b{font:700 22px var(--round);white-space:nowrap}
 .bigbtn{display:flex;width:100%;margin-top:16px;justify-content:center}
+.pr-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:center;padding:12px 16px}
+.grp>.pr-row+.pr-row{background:linear-gradient(var(--sep),var(--sep)) 16px 0/calc(100% - 16px) .5px no-repeat}
+.sw2{width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1px light-dark(rgb(0 0 0 / .14),rgb(255 255 255 / .35))}
+.pr-row .pill{grid-column:1/-1;width:100%;background-color:var(--fill)}
+.after{grid-column:1/-1;font-size:14px;color:var(--mut)}
+.dots{display:flex;gap:3px;flex:none}
+.raw summary{color:var(--blue);cursor:pointer;margin:16px 16px 6px;font-size:15px}
+.raw pre{white-space:pre-wrap;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;max-height:260px;overflow:auto;background:var(--grp);padding:12px;border-radius:12px;margin:0}
+@media(max-width:430px){.app{display:none}}
 /* Toast */
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;background:light-dark(rgb(30 30 32 / .9),rgb(58 58 60 / .92));-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);color:#fff;padding:6px 6px 6px 18px;border-radius:999px;display:none;gap:10px;align-items:center;z-index:60;max-width:calc(100% - 32px);font-size:15px;box-shadow:0 8px 30px rgb(0 0 0 / .2)}
 .toast.on{display:flex}
 .toast button{background:rgb(255 255 255 / .14);border:0;color:#fff;font-weight:600;min-height:34px;padding:0 14px;border-radius:999px;white-space:nowrap}
 @media(min-width:701px){.dlg{align-items:center;padding:24px}.pane{border-radius:16px;box-shadow:0 20px 60px rgb(0 0 0 / .25)}.grab{display:none}}
-@media(max-width:860px){.seg{display:none}.barin{grid-template-columns:minmax(0,1fr) auto}.barin>.seg{display:none}.tabbar{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--barbg);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid var(--sep);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}.tabbar button{border:0;background:none;display:grid;justify-items:center;gap:2px;font-size:11px;font-weight:500;color:var(--gray);min-height:46px}.tabbar svg{width:25px;height:25px}.tabbar button[aria-selected=true]{color:var(--blue)}body{padding-bottom:86px}.toast{bottom:96px}}
+@media(max-width:860px){.seg{display:none}.barin{grid-template-columns:minmax(0,1fr) auto}.barin>.seg{display:none}.tabbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--barbg);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid var(--sep);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}.tabbar button{border:0;background:none;display:grid;justify-items:center;gap:2px;font-size:11px;font-weight:500;color:var(--gray);min-height:46px}.tabbar svg{width:25px;height:25px}.tabbar button[aria-selected=true]{color:var(--blue)}body{padding-bottom:86px}.toast{bottom:96px}}
 @media(max-width:700px){.wds{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.wd{border-radius:18px}.rvg{grid-template-columns:repeat(2,minmax(0,1fr))}.cap .hide{display:none}}
 @media(max-width:600px){h1{font-size:32px}.empty{grid-template-columns:1fr}.rack{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.sopen{padding:14px 10px 8px}.sact{padding:0 10px 10px}.nm{font-size:16px}.amt{flex-direction:column;gap:2px}.amt span{text-align:left}.pcard{grid-template-columns:64px minmax(0,1fr);gap:12px}.srow{grid-template-columns:minmax(0,1fr)}.li{grid-template-columns:auto minmax(0,1fr);row-gap:6px}.li .rt{grid-column:2;justify-content:space-between}table{font-size:13px}th,td{padding:6px 4px}}
 </style>
@@ -256,12 +265,14 @@ th{font-size:13px;color:var(--mut);font-weight:500;border-top:0}
   <div class="seg" role="tablist" aria-label="Bereiche">
     <button role="tab" data-act="view" data-v="lager">Lager</button>
     <button role="tab" data-act="view" data-v="bestellungen">Bestellungen</button>
+    <button role="tab" data-act="view" data-v="verbrauch">Verbrauch</button>
     <button role="tab" data-act="view" data-v="drucker">Drucker</button>
   </div>
   <div class="baracts">
     <button class="ib" data-act="settings" aria-label="Einstellungen"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+    <button class="ib" data-act="print" aria-label="Druck abbuchen"><svg class="i" viewBox="0 0 24 24"><path d="M12 3 3 7.5l9 4.5 9-4.5z"/><path d="M3 12l9 4.5 9-4.5M3 16.5 12 21l9-4.5"/></svg></button>
     <button class="ib" data-act="new" aria-label="Artikel hinzufügen"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
-    <button class="cap" data-act="scan"><svg class="i" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M7 12h10"/></svg><span>Einbuchen<span class="hide"> per Screenshot</span></span></button>
+    <button class="cap" data-act="scan"><svg class="i" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M7 12h10"/></svg><span>Einbuchen</span></button>
   </div>
 </div></header>
 
@@ -281,12 +292,14 @@ th{font-size:13px;color:var(--mut);font-weight:500;border-top:0}
     <div id="lager"></div>
   </section>
   <section id="v-bestellungen" hidden></section>
+  <section id="v-verbrauch" hidden></section>
   <section id="v-drucker" hidden></section>
 </main>
 
 <nav class="tabbar" aria-label="Bereiche">
   <button data-act="view" data-v="lager"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>Lager</button>
   <button data-act="view" data-v="bestellungen"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h12v18l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5L6 21z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>Bestellungen</button>
+  <button data-act="view" data-v="verbrauch"><svg class="i" viewBox="0 0 24 24"><path d="M12 3 3 7.5l9 4.5 9-4.5z"/><path d="M3 12l9 4.5 9-4.5M3 16.5 12 21l9-4.5"/></svg>Verbrauch</button>
   <button data-act="view" data-v="drucker"><svg class="i" viewBox="0 0 24 24"><path d="M7 8V3h10v5"/><rect x="3" y="8" width="18" height="9" rx="2"/><path d="M7 14h10v7H7z"/></svg>Drucker</button>
 </nav>
 
@@ -342,14 +355,15 @@ const ICON={
   kg:sv('<path d="M6 9h12l2 11H4z"/><path d="M9 9a3 3 0 0 1 6 0"/>'),
   euro:sv('<path d="M17 6.5A6.5 6.5 0 1 0 17 17.5"/><path d="M4 10h9M4 14h9"/>'),
   cart:sv('<circle cx="9" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/><path d="M3 4h2l2.4 11h10.2L20 8H6.3"/>'),
+  layers:sv('<path d="M12 3 3 7.5l9 4.5 9-4.5z"/><path d="M3 12l9 4.5 9-4.5M3 16.5 12 21l9-4.5"/>'),
   warn:sv('<path d="M12 4 3 20h18z"/><path d="M12 10v4M12 17v.3"/>')};
 
-const S={items:[],printers:[],orders:[],deleted:{},cat:'all',pr:'all',q:'',view:'lager',ready:false,note:''};
+const S={items:[],printers:[],orders:[],prints:[],deleted:{},cat:'all',pr:'all',q:'',view:'lager',ready:false,note:''};
 const MAXIMG=6;
 let undo=null,cur=null,scanCtl=null,scanFiles=[],scanRows=[],scanMeta={},scanErr='',thumbUrls=[];
 
 /* ---------- Speicher & Abgleich über GitHub ---------- */
-const LS='filamentlager-daten',CF='filamentlager-einstellungen',KEYS=['items','printers','orders'],FILE='filamentlager.json',GH='https://api.github.com';
+const LS='filamentlager-daten',CF='filamentlager-einstellungen',KEYS=['items','printers','orders','prints'],FILE='filamentlager.json',GH='https://api.github.com';
 const MODELS=[['claude-sonnet-5-5','Sonnet 5.5 (empfohlen)'],['claude-haiku-5-5','Haiku 5.5 (günstiger)'],['claude-opus-5-5','Opus 5.5 (am genauesten)']];
 let cfg={token:'',gist:'',key:'',model:'claude-sonnet-5-5',lastSync:0},syncing=false,again=false,syncTimer=null,syncErr='';
 try{Object.assign(cfg,JSON.parse(localStorage.getItem(CF)||'{}'))}catch(e){}
@@ -359,8 +373,8 @@ function loadLocal(){
   if(j){for(const k of KEYS)S[k]=Array.isArray(j[k])?j[k]:[];S.deleted=j.deleted&&typeof j.deleted==='object'?j.deleted:{}}
   else S.printers=[{id:'bambu-lab',name:'Bambu Lab',model:'',nozzle:'',notes:'',_ts:1},{id:'kobra-s1-max',name:'Anycubic Kobra S1 Max',model:'Kobra S1 Max',nozzle:'',notes:'',_ts:1}];
 }
-function saveLocal(){try{localStorage.setItem(LS,JSON.stringify({items:S.items,printers:S.printers,orders:S.orders,deleted:S.deleted}))}catch(e){toast('Speichern auf diesem Gerät hat nicht geklappt.')}}
-const localDoc=()=>({items:S.items,printers:S.printers,orders:S.orders,deleted:S.deleted});
+function saveLocal(){try{const o={deleted:S.deleted};for(const k of KEYS)o[k]=S[k];localStorage.setItem(LS,JSON.stringify(o))}catch(e){toast('Speichern auf diesem Gerät hat nicht geklappt.')}}
+const localDoc=()=>{const o={deleted:S.deleted};for(const k of KEYS)o[k]=S[k];return o};
 async function put(col,id,data){
   const a=S[col],i=a.findIndex(x=>x.id===id),o={...clean(data),id,_ts:Date.now()};
   if(i<0)a.push(o);else a[i]=o;delete S.deleted[col+'/'+id];saveLocal();render();queueSync();
@@ -427,7 +441,8 @@ const rolls=it=>num(it.qty)+(num(it.openG)>0?1:0);
 const pid=it=>S.printers.some(p=>p.id===it.printer)?it.printer:'all';
 const prName=id=>{const p=S.printers.find(p=>p.id===id);return p?p.name:'Alle Drucker'};
 const label=it=>it.name||[it.material,it.color].filter(Boolean).join(' ')||'Ohne Namen';
-const stock=it=>isAmt(it.cat)?(amount(it)>=1000?nf.format(amount(it)/1000)+' kg':nf0.format(amount(it))+' g'):nf.format(num(it.qty))+' Stk.';
+const nf2=new Intl.NumberFormat('de-DE',{maximumFractionDigits:2});
+const stock=it=>isAmt(it.cat)?(amount(it)>=1000?nf2.format(amount(it)/1000)+' kg':nf0.format(amount(it))+' g'):nf.format(num(it.qty))+' Stk.';
 function consume(it,g){
   let need=g,qty=num(it.qty),open=num(it.openG);const n=net(it);
   while(need>0){
@@ -452,11 +467,11 @@ function itemPic(it){const n=net(it),o=num(it.openG),q=num(it.qty),f=o>0?o/n:(q>
 const printerSVG=`<svg viewBox="0 0 120 110" aria-hidden="true"><rect x="8" y="6" width="104" height="96" rx="16" fill="var(--well)"/><rect x="18" y="16" width="84" height="66" rx="8" fill="var(--card)"/><path d="M22 31h76" stroke="var(--gray)" stroke-width="3" stroke-linecap="round"/><rect x="50" y="25" width="20" height="14" rx="3" fill="var(--ink)"/><path d="M57 39h6l-3 6z" fill="var(--blue)"/><path d="M45 74V62h30v12z" fill="var(--blue)" opacity=".85"/><path d="M47 62v-6h26v6" fill="var(--blue)" opacity=".5"/><rect x="25" y="74" width="70" height="4" rx="2" fill="var(--gray)"/><circle cx="96" cy="92" r="3.5" fill="var(--green)"/></svg>`;
 function emptyArt(){
   const cols=['#ff9500','#007aff','#34c759'];
-  return `<svg viewBox="0 0 360 150" aria-hidden="true" style="width:100%;max-width:420px">${[60,150,240].map((x,i)=>`<g transform="translate(${x-50} 18) scale(1.08)">${i<2?spoolSVG(cols[i],i?1:.6).replace('class="sp" ',''):`<circle cx="50" cy="50" r="46" fill="none" stroke="var(--sep)" stroke-width="2.4" stroke-dasharray="5 6"/>`}</g>`).join('')}<g transform="translate(286 22) scale(.9)">${bottleSVG('#af52de',.45).replace('class="sp" ','')}</g><rect x="8" y="128" width="344" height="9" rx="4.5" fill="var(--well)"/></svg>`;
+  return `<svg viewBox="0 0 360 150" aria-hidden="true" style="width:100%;max-width:420px">${[60,150,240].map((x,i)=>`<g transform="translate(${x-50} 18) scale(1.08)">${i<2?spoolSVG(cols[i],i?1:.6).replace('class="sp" ','width="100" height="100" '):`<circle cx="50" cy="50" r="46" fill="none" stroke="var(--sep)" stroke-width="2.4" stroke-dasharray="5 6"/>`}</g>`).join('')}<g transform="translate(286 22) scale(.9)">${bottleSVG('#af52de',.45).replace('class="sp" ','width="100" height="100" ')}</g><rect x="8" y="128" width="344" height="9" rx="4.5" fill="var(--well)"/></svg>`;
 }
 
 /* ---------- Ansicht ---------- */
-const TITLES={lager:'Lager',bestellungen:'Bestellungen',drucker:'Drucker'};
+const TITLES={lager:'Lager',bestellungen:'Bestellungen',verbrauch:'Verbrauch',drucker:'Drucker'};
 function renderTop(){
   const fil=S.items.filter(i=>i.cat==='filament');
   const r=fil.reduce((s,i)=>s+rolls(i),0),kg=fil.reduce((s,i)=>s+amount(i),0)/1000,val=S.items.reduce((s,i)=>s+value(i),0),lows=S.items.filter(low).length;
@@ -516,11 +531,11 @@ function renderPrinters(){
 }
 function render(){
   renderTop();
-  for(const v of ['lager','bestellungen','drucker'])$('#v-'+v).hidden=S.view!==v;
+  for(const v of ['lager','bestellungen','verbrauch','drucker'])$('#v-'+v).hidden=S.view!==v;
   document.querySelectorAll('[data-act=view]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.v===S.view)));
   $('#ttl').textContent=TITLES[S.view];
   const n=$('#note'),nt=syncErr?'Abgleich mit GitHub: '+syncErr+' Prüfe den Token in den Einstellungen.':S.note;n.hidden=!nt;n.textContent=nt;
-  if(S.view==='lager')renderLager();else if(S.view==='bestellungen')renderOrders();else renderPrinters();
+  if(S.view==='lager')renderLager();else if(S.view==='bestellungen')renderOrders();else if(S.view==='verbrauch')renderUse();else renderPrinters();
 }
 
 /* ---------- Sheets ---------- */
@@ -625,15 +640,15 @@ function setThumbs(){
   const b=$('#s-read');if(b)b.disabled=!scanFiles.length;
 }
 function renderScan(stage){
-  const canImg=!!cfg.key;
+  const canImg=true;
   if(stage==='pick'){
-    const body=(canImg?`<p class="gf" style="margin-top:2px">Screenshot der Bestellbestätigung, Rechnung oder des Warenkorbs hochladen. Claude liest alle Positionen aus, du prüfst sie kurz und buchst alles auf einmal ein.</p><label class="drop" id="drop"><input type="file" id="s-files" accept="image/*" multiple>${ICON.scan}<b>Screenshots auswählen</b><span>oder hierher ziehen · bis zu ${MAXIMG} Bilder</span></label><div class="thumbs" id="thumbs"></div>`
+    const body=(canImg?`<p class="gf" style="margin-top:2px">Screenshot der Bestellbestätigung, Rechnung oder des Warenkorbs hochladen. ${cfg.key?'Claude liest alle Positionen aus':'Die App liest den Text direkt auf deinem Gerät aus'}, du prüfst sie kurz und buchst alles auf einmal ein.${cfg.key?'':' Die kostenlose Erkennung ist nicht perfekt: Kontrolliere vor allem Preise, Mengen und Farben.'}</p><label class="drop" id="drop"><input type="file" id="s-files" accept="image/*" multiple>${ICON.scan}<b>Screenshots auswählen</b><span>oder hierher ziehen · bis zu ${MAXIMG} Bilder</span></label><div class="thumbs" id="thumbs"></div>`
       :`<p class="note" style="margin-top:6px">Für das automatische Auslesen brauchst du einen API-Schlüssel von Anthropic. Den trägst du einmal in den Einstellungen ein. Bis dahin kannst du die Positionen von Hand eintragen.</p><div class="grp"><button class="gb" data-act="settings">Einstellungen öffnen</button></div>`)
       +(scanErr?`<p class="err">${esc(scanErr)}</p>`:'')+`<div class="grp" style="margin-top:20px"><button class="gb" data-act="smanual">Von Hand eintragen</button></div>`;
     pane.innerHTML=sheet('Bestellung',tb('close','Abbrechen'),canImg?tb('sread','Auslesen','b','id="s-read" disabled'):'',body);
     if(canImg)setThumbs();
   }else if(stage==='busy'){
-    pane.innerHTML=sheet('Bestellung',tb('sstop','Stopp'),'',`<div class="busy">${spoolSVG('#007aff',.75)}<p><b>Bestellung wird ausgelesen …</b><br><span class="ms">Das dauert meist 20 bis 60 Sekunden.</span></p></div>`);
+    pane.innerHTML=sheet('Bestellung',tb('sstop','Stopp'),'',`<div class="busy">${spoolSVG('#007aff',.75)}<p><b>Bestellung wird ausgelesen …</b><br><span class="ms" id="s-status">${cfg.key?'Das dauert meist 20 bis 60 Sekunden.':'Texterkennung startet …'}</span></p></div>`);
   }else{
     pane.innerHTML=sheet('Prüfen',tb('sback','Zurück'),tb('sbook','Einbuchen','b bk'),reviewHTML());updTotal();
   }
@@ -644,7 +659,7 @@ function reviewHTML(){
 <div class="gh">Bestellung</div><div class="grp">${fr('Shop',`<input data-m="shop" value="${esc(m.shop)}" placeholder="optional" autocomplete="off">`)}${fr('Datum',`<input type="date" data-m="date" value="${esc(m.date)}">`)}${fr('Versand',`<input data-m="shipping" inputmode="decimal" value="${esc(priceIn(m.shipping))}" placeholder="0,00"><span class="u">€</span>`)}${fr('Gesamt laut Beleg',`<input data-m="total" inputmode="decimal" value="${esc(priceIn(m.total))}" placeholder="wird berechnet"><span class="u">€</span>`)}</div>
 <div class="gh">Positionen</div><div id="rows">${scanRows.length?scanRows.map(rowHTML).join(''):'<p class="gf">Keine Positionen erkannt. Füge sie von Hand hinzu.</p>'}</div>
 <div class="grp"><button class="gb" data-act="radd">Position hinzufügen</button></div>
-<div class="tot"><span id="r-sum"></span><b id="r-tot"></b></div>
+<div class="tot"><span id="r-sum"></span><b id="r-tot"></b></div>${scanMeta.raw?`<details class="raw"><summary>Erkannten Text anzeigen</summary><pre>${esc(scanMeta.raw)}</pre></details>`:''}
 <button class="cap lg bigbtn bk" data-act="sbook" id="s-book">Einbuchen</button>`;
 }
 function rowHTML(r,i){
@@ -688,17 +703,17 @@ Antworte nur mit JSON in genau dieser Form:
 {"shop":"Name des Shops oder null","date":"YYYY-MM-DD oder null","shipping":Versandkosten in Euro oder null,"total":Gesamtbetrag in Euro oder null,"items":[{"cat":"filament|resin|nozzle|plate|part|glue|other","name":"kurzer klarer Produktname, z. B. PLA Basic Schwarz","brand":"Marke oder null","material":"z. B. PLA Basic, PLA Matte, PETG HF, ABS, ASA, TPU 95A, PLA-CF; bei Düsen z. B. gehärteter Stahl; sonst null","color":"Farbname auf Deutsch oder null","hex":"#rrggbb passend zur Farbe oder null","netG":Nettogewicht pro Rolle oder Flasche in Gramm oder null,"nozzle":Düsendurchmesser in mm oder null,"qty":Anzahl Rollen, Flaschen oder Stück,"unitPrice":Bruttopreis pro Rolle, Flasche oder Stück in Euro oder null,"printer":"id eines Druckers oder all"}]}
 Regeln: Mehrfachpacks auflösen (z. B. 2x "4er-Set" ergibt qty 8, unitPrice = Packpreis geteilt durch 4). Jede Farbe ist eine eigene Position. Rabatte anteilig in unitPrice einrechnen. Versand ist keine Position. Kategorien: Filamentrollen filament, Resin oder Harz resin, einzelne Düsen nozzle, ganzes Hotend oder Ersatzteile wie PTFE-Schlauch, Lüfter, Riemen, Schneidmesser part, Druckplatten und Druckbetten plate, Klebestift, Haftspray, Kleber glue, alles andere other. Setze printer nur auf eine id, wenn das Teil eindeutig nur zu diesem Drucker passt, sonst "all". Lange Screenshots sind in mehrere überlappende Teile zerschnitten: zähle Positionen, die im Überlappungsbereich doppelt zu sehen sind, nur einmal. Zeigt kein Bild eine Bestellung, antworte {"items":[]}.`;
   try{
-    const r=await aiRead(scanFiles,prompt,ctl.signal);
+    const r=cfg.key?await aiRead(scanFiles,prompt,ctl.signal):await ocrRead(scanFiles,ctl.signal);
     if(ctl!==scanCtl)return;scanCtl=null;
     const items=Array.isArray(r&&r.items)?r.items:[];
     scanMeta={shop:str(r&&r.shop),date:/^\d{4}-\d{2}-\d{2}$/.test(String(r&&r.date))?r.date:today(),shipping:isFinite(num(r&&r.shipping,NaN))?num(r.shipping):'',total:isFinite(num(r&&r.total,NaN))?num(r.total):''};
-    scanRows=items.slice(0,60).map(normRow);
+    scanRows=items.slice(0,60).map(normRow);scanMeta.raw=r&&typeof r.raw==='string'?r.raw.slice(0,30000):'';
     renderScan('review');
   }catch(e){
     if(ctl!==scanCtl)return;scanCtl=null;
     if(e&&e.code==='cancelled'){renderScan('pick');return}
     const c=e&&e.code;
-    scanErr={bad_key:'Der API-Schlüssel ist ungültig. Prüfe ihn in den Einstellungen.',bad_model:'Dieses Modell ist nicht verfügbar. Wähle in den Einstellungen ein anderes.',no_credit:'Dein API-Guthaben ist aufgebraucht. Lade es in der Anthropic Console auf.',rate_limited:'Gerade zu viele Anfragen. Versuch es in einer Minute nochmal.',overloaded:'Der Dienst ist gerade überlastet. Versuch es gleich nochmal.',offline:'Keine Internetverbindung.',image_rejected:'Ein Bild konnte nicht gelesen werden. Nimm einen anderen Screenshot (PNG oder JPG).',invalid_json:'Die Antwort war unvollständig. Versuch es nochmal, eventuell mit weniger Bildern.'}[c]||('Das Auslesen hat nicht geklappt.'+(e&&e.message?' ('+e.message+')':'')+' Versuch es nochmal.');
+    scanErr={bad_key:'Der API-Schlüssel ist ungültig. Prüfe ihn in den Einstellungen.',bad_model:'Dieses Modell ist nicht verfügbar. Wähle in den Einstellungen ein anderes.',no_credit:'Dein API-Guthaben ist aufgebraucht. Lade es in der Anthropic Console auf.',rate_limited:'Gerade zu viele Anfragen. Versuch es in einer Minute nochmal.',overloaded:'Der Dienst ist gerade überlastet. Versuch es gleich nochmal.',offline:'Keine Internetverbindung.',image_rejected:'Ein Bild konnte nicht gelesen werden. Nimm einen anderen Screenshot (PNG oder JPG).',ocr_failed:'Die Texterkennung konnte nicht gestartet werden. Beim ersten Mal braucht sie Internet, danach geht sie auch offline.',invalid_json:'Die Antwort war unvollständig. Versuch es nochmal, eventuell mit weniger Bildern.'}[c]||('Das Auslesen hat nicht geklappt.'+(e&&e.message?' ('+e.message+')':'')+' Versuch es nochmal.');
     renderScan('pick');
   }
 }
@@ -733,6 +748,352 @@ async function aiRead(files,prompt,signal){
   return parseJSON((j&&j.content||[]).filter(c=>c.type==='text').map(c=>c.text).join(''));
 }
 
+/* ---------- Kostenlose Texterkennung auf dem Gerät ---------- */
+let tessLoad=null;
+function loadTess(){
+  if(window.Tesseract)return Promise.resolve();
+  if(!tessLoad)tessLoad=new Promise((res,rej)=>{const s=document.createElement('script');s.src='ocr/tesseract.min.js';s.onload=res;s.onerror=()=>{tessLoad=null;rej({code:'ocr_failed'})};document.head.appendChild(s)});
+  return tessLoad;
+}
+function ocrStatus(t){const el=$('#s-status');if(el)el.textContent=t}
+async function prepCanvases(file){
+  const url=URL.createObjectURL(file);
+  try{
+    const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej({code:'image_rejected'});i.src=url});
+    const W=img.naturalWidth,H=img.naturalHeight,sc=W>1800?1800/W:W<1000?Math.min(2,1200/W):1;
+    const cw=Math.round(W*sc),totalH=Math.round(H*sc),chH=4000,ov=80,out=[];
+    for(let y=0;y<totalH;y+=chH-ov){
+      const h=Math.min(chH,totalH-y),c=document.createElement('canvas');c.width=cw;c.height=h;
+      const x=c.getContext('2d',{willReadFrequently:true});x.fillStyle='#fff';x.fillRect(0,0,cw,h);
+      x.drawImage(img,0,y/sc,W,h/sc,0,0,cw,h);
+      const d=x.getImageData(0,0,cw,h),p=d.data;let sum=0;
+      for(let i=0;i<p.length;i+=4){const g=.299*p[i]+.587*p[i+1]+.114*p[i+2];p[i]=p[i+1]=p[i+2]=g;sum+=g}
+      if(sum/(p.length/4)<115)for(let i=0;i<p.length;i+=4){p[i]=p[i+1]=p[i+2]=255-p[i]}
+      x.putImageData(d,0,0);out.push(c);
+      if(y+h>=totalH)break;
+    }
+    return out;
+  }finally{URL.revokeObjectURL(url)}
+}
+async function ocrRead(files,signal){
+  ocrStatus('Texterkennung wird geladen … beim ersten Mal dauert das etwas länger.');
+  await loadTess();
+  const abs=p=>new URL(p,location.href).href;
+  let worker=null,text='',cur=0,tot=1;
+  const stop=()=>{if(worker)Promise.resolve().then(()=>worker.terminate()).catch(()=>{})};
+  signal.addEventListener('abort',stop);
+  try{
+    worker=await Tesseract.createWorker('deu',1,{workerPath:abs('ocr/worker.min.js'),corePath:abs('ocr/'),langPath:abs('ocr/lang'),gzip:true,
+      logger:m=>{if(m.status==='recognizing text')ocrStatus(`Text wird gelesen … ${Math.min(100,Math.round(((cur+(m.progress||0))/tot)*100))} %`);else if(/load/i.test(m.status||''))ocrStatus('Texterkennung wird geladen …')}});
+    if(signal.aborted)throw {code:'cancelled'};
+    const parts=[];for(const f of files)parts.push(...await prepCanvases(f));tot=parts.length;
+    for(cur=0;cur<parts.length;cur++){
+      if(signal.aborted)throw {code:'cancelled'};
+      const r=await worker.recognize(parts[cur]);text+=((r&&r.data&&r.data.text)||'')+'\n';
+    }
+  }catch(e){if(signal.aborted)throw {code:'cancelled'};throw e&&e.code?e:{code:'ocr_failed'}}
+  finally{signal.removeEventListener('abort',stop);stop()}
+  ocrStatus('Positionen werden erkannt …');
+  const r=parseOrderText(text);r.raw=text;return r;
+}
+
+/* ---------- Rechnungstext in Positionen umwandeln ---------- */
+const wordRe=w=>new RegExp('(^|[^a-zäöüß0-9])'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![a-zäöüß])','i');
+const COLORWORDS=[['dunkelblau','Dunkelblau'],['dark blue','Dunkelblau'],['navy','Dunkelblau'],['hellblau','Hellblau'],['light blue','Hellblau'],['sky blue','Hellblau'],['hellgrün','Hellgrün'],['light green','Hellgrün'],['dunkelgrün','Dunkelgrün'],['dark green','Dunkelgrün'],['dunkelgrau','Dunkelgrau'],['dark grey','Dunkelgrau'],['dark gray','Dunkelgrau'],['hellgrau','Hellgrau'],['light grey','Hellgrau'],['light gray','Hellgrau'],['schwarz','Schwarz'],['black','Schwarz'],['weiß','Weiß'],['weiss','Weiß'],['white','Weiß'],['silber','Silber'],['silver','Silber'],['grau','Grau'],['grey','Grau'],['gray','Grau'],['rot','Rot'],['red','Rot'],['blau','Blau'],['blue','Blau'],['grün','Grün'],['green','Grün'],['gelb','Gelb'],['yellow','Gelb'],['orange','Orange'],['lila','Lila'],['violett','Lila'],['purple','Lila'],['pink','Pink'],['rosa','Rosa'],['magenta','Magenta'],['braun','Braun'],['brown','Braun'],['beige','Beige'],['gold','Gold'],['bronze','Bronze'],['kupfer','Kupfer'],['copper','Kupfer'],['türkis','Türkis'],['turquoise','Türkis'],['cyan','Cyan'],['oliv','Oliv'],['olive','Oliv'],['transparent','Transparent'],['clear','Transparent'],['natur','Natur'],['natural','Natur']].map(([w,n])=>[wordRe(w),n]);
+const MATS=[[/pla[\s-]*cf|pla[\s-]*carbon/i,'PLA-CF'],[/petg[\s-]*cf/i,'PETG-CF'],[/pa6?[\s-]*cf|nylon[\s-]*cf/i,'PA6-CF'],[/(?=.*\bpla)(?=.*(silk|seide))/i,'PLA Silk'],[/(?=.*\bpla)(?=.*\bmatte?\b)/i,'PLA Matte'],[/pla\s*\+|pla\s*plus|pla\s*pro\b/i,'PLA+'],[/pla[\s-]*basic/i,'PLA Basic'],[/petg[\s-]*hf|hs[\s-]*petg|petg[\s-]*hs|high[\s-]*speed[\s-]*petg/i,'PETG HF'],[/\bpetg\b/i,'PETG'],[/\babs\b/i,'ABS'],[/\basa\b/i,'ASA'],[/\btpu\b/i,'TPU'],[/\bpva\b/i,'PVA'],[/\bnylon\b|\bpa6?\b/i,'PA'],[/\bpla\b/i,'PLA']];
+const BRANDS=[['bambu','Bambu Lab'],['anycubic','Anycubic'],['elegoo','Elegoo'],['sunlu','Sunlu'],['polymaker','Polymaker'],['prusament','Prusament'],['esun','eSun'],['overture','Overture'],['creality','Creality'],['geeetech','Geeetech'],['jayo','Jayo'],['cailab','CaiLab'],['eryone','Eryone'],['kingroon','Kingroon'],['extrudr','Extrudr'],['amolen','Amolen'],['tinmorry','Tinmorry'],['kexcelled','Kexcelled'],['flashforge','Flashforge'],['qidi','Qidi'],['sovol','Sovol'],['fiberlogy','Fiberlogy'],['formfutura','Formfutura'],['colorfabb','colorFabb'],['azurefilm','AzureFilm'],['giantarm','GIANTARM'],['iemai','iemai'],['duramic','Duramic'],['ttyt3d','TTYT3D'],['siraya','Siraya Tech'],['phrozen','Phrozen'],['capricorn','Capricorn'],['magigoo','Magigoo'],['dimafix','DimaFix'],['3dlac','3DLAC'],['3djake','3DJake']].map(([w,n])=>[wordRe(w),n]);
+const SHOPS=[['amazon','Amazon'],['joybuy','Joybuy'],['3djake','3DJake'],['aliexpress','AliExpress'],['temu','Temu'],['ebay','eBay'],['bambu lab','Bambu Lab'],['bambulab','Bambu Lab'],['anycubic','Anycubic'],['prusa','Prusa'],['elegoo','Elegoo'],['sunlu','Sunlu'],['creality','Creality'],['conrad','Conrad'],['kaufland','Kaufland'],['otto','OTTO'],['mediamarkt','MediaMarkt'],['galaxus','Galaxus'],['das filament','Das Filament'],['dasfilament','Das Filament'],['extrudr','Extrudr'],['polymaker','Polymaker'],['geeetech','Geeetech']].map(([w,n])=>[wordRe(w),n]);
+const PRICE_RE=/(\d{1,3}(?:\.\d{3})+|\d{1,5})([.,])(\d{2})(?![\d.,]?\d)/g;
+function pricesIn(line){
+  const out=[],cur=/€|eur\b|euro/i.test(line||'');let m;PRICE_RE.lastIndex=0;
+  while((m=PRICE_RE.exec(line||''))){
+    const after=line.slice(m.index+m[0].length,m.index+m[0].length+4);
+    if(/^\s?(mm|kg|g\b|cm|%|ml|l\b|m\b)/i.test(after))continue;
+    if(m[2]==='.'&&!cur)continue;
+    const n=parseFloat(m[1].replace(/\./g,'')+'.'+m[3]);if(isFinite(n)&&n>0&&n<100000)out.push(n);
+  }
+  return out;
+}
+const MON={jan:1,feb:2,mär:3,mar:3,apr:4,mai:5,may:5,jun:6,jul:7,aug:8,sep:9,okt:10,oct:10,nov:11,dez:12,dec:12};
+function findDate(t){
+  const ok=(y,m,d)=>{y=+y;if(y<100)y+=2000;m=+m;d=+d;return m>=1&&m<=12&&d>=1&&d<=31&&y>=2015&&y<=2100?`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`:''};
+  let m,r;
+  if((m=t.match(/\b(20\d{2})-(\d{2})-(\d{2})\b/))&&(r=ok(m[1],m[2],m[3])))return r;
+  const re=/\b(\d{1,2})\.\s?(\d{1,2})\.\s?(20\d{2}|\d{2})\b/g;while((m=re.exec(t)))if((r=ok(m[3],m[2],m[1])))return r;
+  if((m=t.match(/\b(\d{1,2})\.?\s+(jan|feb|mär|mar|apr|mai|may|jun|jul|aug|sep|okt|oct|nov|dez|dec)[a-zä]*\.?,?\s+(20\d{2})/i))&&(r=ok(m[3],MON[m[2].toLowerCase()],m[1])))return r;
+  if((m=t.match(/\b(jan|feb|mär|mar|apr|mai|may|jun|jul|aug|sep|okt|oct|nov|dez|dec)[a-zä]*\.?\s+(\d{1,2}),?\s+(20\d{2})/i))&&(r=ok(m[3],MON[m[1].toLowerCase()],m[2])))return r;
+  return '';
+}
+const RX_ITEM=/(filament|\bpla\b|pla\+|petg|\babs\b|\basa\b|\btpu\b|\bpa6?\b|nylon|resin|harz|düse|duese|nozzle|hotend|hot end|heizblock|heater|thermistor|druckplatte|druckbett|build ?plate|bauplatte|\bpei\b|kleber|klebestift|glue|haftspray|ptfe|extruder|riemen|\bbelt\b|lüfter|\bfan\b|spule|spool|trockenbox|dryer|ace pro|schneidmesser|cutter|wartungsset|ersatzteil|druckkopf|keramik|3d[- ]?drucker)/i;
+const RX_TOTAL=/(gesamt|summe|\btotal|endbetrag|zu zahlen|rechnungsbetrag|zahlbetrag|amount paid|bestellwert)/i;
+const RX_SUB=/(zwischensumme|subtotal|warenwert|artikel\s*summe)/i;
+const RX_SHIP=/(versand|lieferkosten|liefergeb|shipping|porto|fracht)/i;
+const RX_SKIP=/(mwst|ust\.?\b|steuer|\btax|\bvat|rabatt|gutschein|coupon|discount|ersparnis|gespart|zahlungsart|zahlungsinfo|payment|kreditkarte|paypal|adresse|address|bestellnr|bestellnummer|order\s*(no|number|id|#)|kundennummer|telefon|e-?mail|iban|bic|rücksend|rückgabe|bewertung|rezension)/i;
+function catOf(t){
+  if(/resin|harz/i.test(t))return 'resin';
+  if(/hotend|hot end|heizblock|heater|thermistor|ptfe|extruder|riemen|\bbelt\b|lüfter|\bfan\b|schneidmesser|cutter|druckkopf|keramik|wartungsset|ersatzteil/i.test(t))return 'part';
+  if(/düse|duese|nozzle/i.test(t))return 'nozzle';
+  if(/druckplatte|druckbett|build ?plate|bauplatte|\bpei\b|federstahl/i.test(t))return 'plate';
+  if(/kleber|klebestift|glue|haftspray|haftmittel/i.test(t))return 'glue';
+  if(/filament|\bpla\b|petg|\babs\b|\basa\b|\btpu\b|nylon|spule|spool/i.test(t))return 'filament';
+  return 'other';
+}
+function buildItem(b,shop){
+  const all=b.lines.join(' ');
+  const fp=b.lines.findIndex(l=>pricesIn(l).length);
+  let title=(fp<0?b.lines:b.lines.slice(0,Math.max(1,fp))).filter(l=>!/verkauft|versand durch|seller|sold by|zustand|condition|lieferung|geliefert|erneut kaufen|buy it again|rückgabe/i.test(l)).slice(0,3).join(' ');
+  if(!title)title=b.lines.filter(l=>RX_ITEM.test(l)).slice(0,2).join(' ');
+  const qm=all.match(/(?:menge|anzahl|qty|quantity|stückzahl)\.?\s*[:=]?\s*(\d{1,3})\b/i)||all.match(/(?:^|\s)[x×]\s?(\d{1,2})(?!\s*(?:kg|g|mm|ml|\d|[.,]\d))/i)||all.match(/\b(\d{1,2})\s?[x×](?!\s*\d)/i);
+  let qty=qm?Math.max(1,parseInt(qm[1])):1;
+  title=title.replace(/(?:menge|anzahl|qty|quantity|stückzahl)\.?\s*[:=]?\s*\d{1,3}\b/gi,' ');
+  const pm=title.match(/\b(\d{1,2})\s?(?:er[- ]?(?:pack|set|packung)?\b|[x×]\s?(?:1|0[.,]5|0[.,]25|0[.,]75)\s?kg|\s?(?:rollen|spulen|spools|rolls)\b|[- ]?pack\b|\s?(?:stück|stk|pcs|pieces)\b)/i)||title.match(/pack of (\d{1,2})/i);
+  let pack=pm?Math.max(1,Math.min(50,parseInt(pm[1]))):1;
+  const cat=catOf(all);
+  let material='';for(const [re,n] of MATS)if(re.test(title||all)){material=n;break}
+  if(cat==='nozzle'||cat==='part'){material=/gehärtet|hardened/i.test(all)?'Gehärteter Stahl':/messing|brass/i.test(all)?'Messing':/edelstahl|stainless/i.test(all)?'Edelstahl':cat==='part'?'':material}
+  if(cat==='plate')material=/textur|texture|strukt/i.test(all)?'PEI texturiert':/glatt|smooth/i.test(all)?'PEI glatt':'';
+  if(cat==='glue'||cat==='other')material='';
+  let color='';for(const [re,n] of COLORWORDS)if(re.test(title)){color=n;break}
+  if(!color&&cat==='filament')for(const [re,n] of COLORWORDS)if(re.test(all)){color=n;break}
+  let brand='';for(const [re,n] of BRANDS)if(re.test(all)){brand=n;break}
+  if(!brand&&/^(Anycubic|Bambu Lab|Elegoo|Sunlu|Creality|Polymaker|Extrudr|Geeetech|Prusa)$/.test(shop))brand=shop==='Prusa'?'Prusament':shop;
+  let netG='';
+  if(isAmt(cat)){
+    const ws=[...title.matchAll(/(\d+(?:[.,]\d+)?)\s?(kg|g|ml)\b/gi)].map(m=>num(m[1])*(m[2].toLowerCase()==='kg'?1000:1)).filter(v=>v>=200&&v<=10000);
+    netG=ws.length?Math.min(...ws):1000;
+    if(pack>1&&netG>1000&&netG%pack===0&&netG/pack>=250)netG=netG/pack;
+    if(cat==='filament'&&pack===1&&netG>=2000&&netG%1000===0){pack=netG/1000;netG=1000}
+  }
+  let nozzle='';if(cat==='nozzle'){const m=all.match(/\b(0[.,](?:15|2|25|3|4|5|6|8)|1[.,]0|1[.,]2)\s?mm/i);if(m)nozzle=num(m[1])}
+  let printer='all';
+  if(cat!=='filament'&&cat!=='resin'){if(/bambu|\ba1\b|a1 mini|p1s|p1p|x1c|x1 carbon|h2d/i.test(all))printer='bambu-lab';else if(/kobra|s1 max/i.test(all))printer='kobra-s1-max'}
+  const ps=b.prices.filter(p=>p>0);
+  let unit=ps.length?Math.min(...ps):'';
+  if(unit!==''&&pack>1)unit=Math.round(unit/pack*100)/100;
+  qty=qty*pack;
+  let name;
+  if(cat==='filament'||cat==='resin')name=[material||(cat==='resin'?'Resin':'Filament'),color].filter(Boolean).join(' ');
+  else if(cat==='nozzle')name='Düse'+(nozzle?' '+nf.format(nozzle)+' mm':'')+(material?' '+material:'');
+  else name=title.replace(PRICE_RE,' ').replace(/€|EUR/gi,' ').replace(/^[\s\d.)*•·-]+/,'').replace(/\s+/g,' ').trim();
+  name=name.slice(0,70).replace(/\s\S*$/,m=>name.length>70?'':m).trim();
+  if(name.length<3)return null;
+  return {cat,name,brand,material,color,hex:colorHex(color),netG,nozzle,qty,unitPrice:unit,printer};
+}
+function parseOrderText(text){
+  const lines=String(text||'').split(/\r?\n/).map(l=>l.replace(/[|_~«»„“”"]/g,' ').replace(/\s+/g,' ').trim()).filter(l=>l.length>1);
+  const full=lines.join('\n');
+  let shop='';for(const [re,n] of SHOPS)if(re.test(full)){shop=n;break}
+  const date=findDate(full);
+  let total='',shipping='',cur=null;const items=[];
+  const flush=()=>{if(cur&&cur.lines.length){const it=buildItem(cur,shop);if(it)items.push(it)}cur=null};
+  for(let i=0;i<lines.length;i++){
+    const l=lines[i],ps=pricesIn(l),isItem=RX_ITEM.test(l);
+    if(RX_SHIP.test(l)&&!isItem){
+      if(/kostenlos|gratis|free|0,00|0\.00/i.test(l))shipping=0;else if(ps.length)shipping=ps[ps.length-1];else{const n=pricesIn(lines[i+1]||'');if(n.length&&!RX_ITEM.test(lines[i+1]||''))shipping=n[0]}
+      flush();continue;
+    }
+    if(RX_TOTAL.test(l)&&!isItem){
+      const v=ps.length?ps[ps.length-1]:pricesIn(lines[i+1]||'')[0];
+      if(v!=null&&!RX_SUB.test(l))total=Math.max(num(total),v);
+      flush();continue;
+    }
+    if(RX_SKIP.test(l)&&!isItem)continue;
+    if(isItem){if(!cur||cur.prices.length){flush();cur={lines:[],prices:[]}}cur.lines.push(l);cur.prices.push(...ps);continue}
+    if(cur){cur.lines.push(l);cur.prices.push(...ps);if(cur.lines.length>14)flush()}
+  }
+  flush();
+  return {shop,date,shipping:shipping===''?null:shipping,total:total===''?null:total,items};
+}
+
+/* ---------- Druckdatei lesen und abbuchen ---------- */
+let pj=null,pjErr='';
+async function zipEntries(file){
+  const size=file.size,tl=Math.min(size,70000),tail=new DataView(await file.slice(size-tl).arrayBuffer());
+  let e=-1;for(let i=tl-22;i>=0;i--)if(tail.getUint32(i,true)===0x06054b50){e=i;break}
+  if(e<0)throw {code:'zip'};
+  let n=tail.getUint16(e+10,true),cdSize=tail.getUint32(e+12,true),cdOff=tail.getUint32(e+16,true);
+  if(cdOff===0xFFFFFFFF&&e>=20&&tail.getUint32(e-20,true)===0x07064b50){
+    const z64=Number(tail.getBigUint64(e-20+8,true)),zd=new DataView(await file.slice(z64,z64+56).arrayBuffer());
+    n=Number(zd.getBigUint64(32,true));cdSize=Number(zd.getBigUint64(40,true));cdOff=Number(zd.getBigUint64(48,true));
+  }
+  const cd=new DataView(await file.slice(cdOff,cdOff+cdSize).arrayBuffer()),dec=new TextDecoder(),out={};let p=0;
+  for(let k=0;k<n&&p+46<=cd.byteLength;k++){
+    if(cd.getUint32(p,true)!==0x02014b50)break;
+    const method=cd.getUint16(p+10,true),nl=cd.getUint16(p+28,true),xl=cd.getUint16(p+30,true),cl=cd.getUint16(p+32,true);
+    let csize=cd.getUint32(p+20,true),usize=cd.getUint32(p+24,true),off=cd.getUint32(p+42,true);
+    const name=dec.decode(new Uint8Array(cd.buffer,cd.byteOffset+p+46,nl));
+    if(csize===0xFFFFFFFF||usize===0xFFFFFFFF||off===0xFFFFFFFF){
+      let q=p+46+nl;const end=q+xl;
+      while(q+4<=end){const id=cd.getUint16(q,true),len=cd.getUint16(q+2,true);if(id===1){let r=q+4;if(usize===0xFFFFFFFF){usize=Number(cd.getBigUint64(r,true));r+=8}if(csize===0xFFFFFFFF){csize=Number(cd.getBigUint64(r,true));r+=8}if(off===0xFFFFFFFF)off=Number(cd.getBigUint64(r,true));break}q+=4+len}
+    }
+    out[name]={method,csize,usize,off};p+=46+nl+xl+cl;
+  }
+  return out;
+}
+async function zipStream(file,e){
+  const h=new DataView(await file.slice(e.off,e.off+30).arrayBuffer());
+  const start=e.off+30+h.getUint16(26,true)+h.getUint16(28,true);
+  let s=file.slice(start,start+e.csize).stream();
+  if(e.method===8){if(typeof DecompressionStream==='undefined')throw {code:'old_browser'};s=s.pipeThrough(new DecompressionStream('deflate-raw'))}
+  else if(e.method!==0)throw {code:'zip'};
+  return s;
+}
+async function zipText(file,e,limit){
+  const rd=(await zipStream(file,e)).getReader(),dec=new TextDecoder();let out='';
+  while(!limit||out.length<limit){const {done,value}=await rd.read();if(done)break;out+=dec.decode(value,{stream:true})}
+  if(limit)rd.cancel().catch(()=>{});
+  return out;
+}
+const DENS={PLA:1.24,PETG:1.27,ABS:1.04,ASA:1.07,TPU:1.21,PA:1.14,PC:1.2,PVA:1.23};
+const baseMat=s=>{s=String(s||'').toUpperCase();const m=s.match(/PETG|PLA|ABS|ASA|TPU|PA6?|NYLON|PC|PVA|HIPS|PET/);return m?(m[0].startsWith('PA')||m[0]==='NYLON'?'PA':m[0])+(/CF|CARBON/.test(s)?'-CF':''):''};
+const gramsFromLen=(mm,t)=>mm*Math.PI*.875*.875*(DENS[baseMat(t).replace('-CF','')]||1.24)/1000;
+const matFromSetting=s=>String(s||'').replace(/@.*$/,'').replace(/^(bambu( lab)?|generic|anycubic|elegoo|sunlu|polymaker|esun|overture|cailab|jayo|creality|prusament)\s+/i,'').trim();
+function parseGcodeMeta(txt){
+  const get=k=>{const m=txt.match(new RegExp('^;\\s*'+k+'\\s*[=:]\\s*(.+)$','mi'));return m?m[1].trim():''};
+  const list=v=>v?v.split(/\s*[;,]\s*/).map(x=>x.replace(/^"|"$/g,'').trim()):[];
+  const types=list(get('filament_type')),colors=list(get('filament_colour')).map(c=>c.slice(0,7)),sets=list(get('filament_settings_id'));
+  let grams=list(get('filament used \\[g\\]')).map(Number);
+  if(!grams.some(g=>g>0))grams=list(get('total filament weight \\[g\\]')).map(Number);
+  if(!grams.some(g=>g>0)){const m=txt.match(/^;\s*plastic weight:\s*([\d.]+)\s*g/mi);if(m)grams=[+m[1]]}
+  if(!grams.some(g=>g>0)){
+    const mm=list(get('filament used \\[mm\\]')).map(Number),cu=txt.match(/^;\s*Filament used:\s*(.+)$/mi);
+    if(mm.some(v=>v>0))grams=mm.map((v,i)=>gramsFromLen(v,types[i]||'PLA'));
+    else if(cu)grams=cu[1].split(',').map((x,i)=>gramsFromLen(parseFloat(x)*1000||0,types[i]||'PLA'));
+  }
+  const printer=get('printer_model')||get('printer_settings_id')||get('machine_name')||get('printer_notes');
+  return {fil:grams.map((g,i)=>({g:Math.round(g*10)/10,type:types[i]||types[0]||'',color:colors[i]||'',material:matFromSetting(sets[i])})).filter(f=>f.g>0),printer};
+}
+async function parse3mf(file){
+  const z=await zipEntries(file),names=Object.keys(z),plates=[];
+  let sets=[];const psn=names.find(n=>/project_settings\.config$/i.test(n));
+  if(psn&&z[psn].usize<3e6){try{const j=JSON.parse(await zipText(file,z[psn]));if(Array.isArray(j.filament_settings_id))sets=j.filament_settings_id}catch(e){}}
+  const si=names.find(n=>/slice_info\.config$/i.test(n));
+  if(si){
+    const xml=new DOMParser().parseFromString(await zipText(file,z[si]),'application/xml');
+    xml.querySelectorAll('plate').forEach(pl=>{
+      const md=k=>{const e=[...pl.children].find(c=>c.tagName==='metadata'&&c.getAttribute('key')===k);return e?e.getAttribute('value'):''};
+      const fil=[...pl.querySelectorAll('filament')].map(f=>({g:Math.round(num(f.getAttribute('used_g'))*10)/10,type:f.getAttribute('type')||'',color:(f.getAttribute('color')||'').slice(0,7),material:matFromSetting(sets[num(f.getAttribute('id'))-1])})).filter(f=>f.g>0);
+      const objs=[...pl.querySelectorAll('object')].map(o=>o.getAttribute('name')).filter(Boolean);
+      if(fil.length)plates.push({idx:md('index')||String(plates.length+1),fil,printer:md('printer_model_id'),name:objs.slice(0,2).join(', ')});
+    });
+  }
+  if(!plates.length)for(const n of names.filter(n=>/plate_\d+\.gcode$/i.test(n)).sort()){
+    const r=parseGcodeMeta(await zipText(file,z[n],400000));
+    if(r.fil.length)plates.push({idx:(n.match(/plate_(\d+)/i)||[])[1]||'1',fil:r.fil,printer:r.printer,name:''});
+  }
+  if(!plates.length)throw {code:'no_slice'};
+  return plates;
+}
+function guessPrinter(s){
+  s=String(s||'');
+  if(/bambu|a1 ?mini|\bA1\b|P1S|P1P|X1|H2D|^(N1|N2S|C11|C12|C13|O1D|N6|BL-P\d+)$/i.test(s))return (S.printers.find(p=>/bambu/i.test(p.name+' '+p.model))||{}).id||'';
+  if(/kobra|anycubic/i.test(s))return (S.printers.find(p=>/kobra|anycubic/i.test(p.name+' '+p.model))||{}).id||'';
+  return '';
+}
+const hexRGB=h=>{h=safeHex(h);return [1,3,5].map(i=>parseInt(h.slice(i,i+2),16))};
+const cdist=(a,b)=>{const x=hexRGB(a),y=hexRGB(b);return Math.hypot(x[0]-y[0],x[1]-y[1],x[2]-y[2])};
+const GERMAN=COLS.filter(c=>!['black','white','red','blue','green','grey','gray','yellow','weiss','gruen'].includes(c[0]));
+const colorName=h=>{let b=null,d=1e9;for(const c of GERMAN){const x=cdist(h,c[1]);if(x<d){d=x;b=c[0]}}return b?b[0].toUpperCase()+b.slice(1):''};
+function spoolScore(it,f){
+  let s=0;const bi=baseMat(it.material||it.name),bf=baseMat(f.type+' '+f.material);
+  if(bi&&bf)s+=bi===bf?40:-30;
+  if(f.material&&norm(it.material)&&norm(it.material)===norm(f.material))s+=15;
+  if(f.color&&safeHex(it.hex)!=='#9aa0a8')s+=40*Math.max(0,1-cdist(it.hex,f.color)/220);
+  if(amount(it)>0)s+=10;else s-=20;
+  if(num(it.openG)>0)s+=5;
+  return s;
+}
+const spoolsFor=f=>S.items.filter(i=>i.cat==='filament').map(it=>({it,s:spoolScore(it,f)})).sort((a,b)=>b.s-a.s);
+function pjFil(){
+  if(!pj)return [];
+  if(pj.plate!=='all'){const p=pj.plates.find(p=>p.idx===pj.plate);return p?p.fil:[]}
+  const m=new Map();for(const p of pj.plates)for(const f of p.fil){const k=(f.type+'|'+f.color).toLowerCase();const o=m.get(k);if(o)o.g=Math.round((o.g+f.g)*10)/10;else m.set(k,{...f})}
+  return [...m.values()];
+}
+function buildRows(){pj.rows=pjFil().map(f=>{const c=spoolsFor(f)[0];return {f,itemId:c&&c.s>=30?c.it.id:''}})}
+const fmtG=g=>g>=1000?nf.format(g/1000)+' kg':nf.format(g)+' g';
+function openPrint(){
+  pj=null;cur='print';dlg.classList.add('on');document.body.style.overflow='hidden';
+  pane.innerHTML=sheet('Druck abbuchen',tb('close','Abbrechen'),'',`<p class="gf" style="margin-top:2px">Öffne die Druckdatei aus dem Slicer. Die App liest aus, wie viel Gramm von jeder Farbe gebraucht werden, bucht es von den passenden Rollen ab und rechnet die Kosten aus.</p><label class="drop"><input type="file" id="j-file">${ICON.layers}<b>Druckdatei auswählen</b><span>.3mf oder .gcode · am PC auch per Ziehen und Ablegen</span></label>${pjErr?`<p class="err">${esc(pjErr)}</p>`:''}<div class="gh">Welche Datei?</div><div class="grp"><div class="fr ta"><span><b>Bambu Studio:</b> nach dem Slicen das Projekt speichern (.3mf) oder die geslicte Plattendatei (.gcode.3mf) exportieren.</span></div><div class="fr ta"><span><b>Anycubic Slicer oder Orca:</b> die exportierte .gcode-Datei.</span></div></div>`);
+  pjErr='';
+}
+async function loadPrintFile(f){
+  if(cur!=='print')openPrint();
+  const b=pane.querySelector('.shb');if(b)b.innerHTML=`<div class="busy">${spoolSVG('#007aff',.75)}<p><b>Datei wird gelesen …</b></p></div>`;
+  try{
+    const sig=new Uint8Array(await f.slice(0,4).arrayBuffer());let plates;
+    if(sig[0]===0x50&&sig[1]===0x4b)plates=await parse3mf(f);
+    else{
+      const txt=(await f.slice(0,400000).text())+'\n'+(f.size>400000?await f.slice(Math.max(400000,f.size-500000)).text():'');
+      if(!/^;|^G\d|^M\d/m.test(txt.slice(0,20000)))throw {code:'no_print'};
+      const r=parseGcodeMeta(txt);if(!r.fil.length)throw {code:'no_fil'};
+      plates=[{idx:'1',fil:r.fil,printer:r.printer,name:''}];
+    }
+    pj={name:f.name.replace(/\.(gcode\.3mf|3mf|gcode|gco|g)$/i,'').slice(0,80),plates,plate:plates[0].idx,printer:guessPrinter(plates[0].printer)||'all',pct:100,rows:[]};
+    if(plates.length===1)pj.plate=plates[0].idx;
+    buildRows();renderPrint();
+  }catch(e){
+    pjErr={zip:'Die Datei ist beschädigt oder keine gültige 3MF-Datei.',no_slice:'In dieser 3MF-Datei stehen noch keine Slicer-Daten. Slice das Modell und speichere bzw. exportiere die Datei danach erneut.',no_fil:'In dieser G-Code-Datei wurde keine Filamentmenge gefunden.',no_print:'Das ist keine Druckdatei. Wähle eine .3mf- oder .gcode-Datei.',old_browser:'Dein Browser kann 3MF-Dateien nicht entpacken. Aktualisiere iOS bzw. den Browser oder nimm die .gcode-Datei.'}[e&&e.code]||'Die Datei konnte nicht gelesen werden.';
+    cur=null;openPrint();
+  }
+}
+function renderPrint(){
+  const plateG=p=>p.fil.reduce((s,f)=>s+f.g,0);
+  const plateSel=pj.plates.length>1?fr('Platte',`<select id="j-plate"><option value="all"${pj.plate==='all'?' selected':''}>Alle Platten · ${fmtG(pj.plates.reduce((s,p)=>s+plateG(p),0))}</option>${pj.plates.map(p=>`<option value="${esc(p.idx)}"${pj.plate===p.idx?' selected':''}>Platte ${esc(p.idx)}${p.name?' · '+esc(p.name.slice(0,30)):''} · ${fmtG(plateG(p))}</option>`).join('')}</select>`):'';
+  const opts=r=>`<option value="">Nicht abbuchen</option>`+spoolsFor(r.f).map(({it})=>`<option value="${esc(it.id)}"${it.id===r.itemId?' selected':''}>${esc(label(it))}${it.color&&!label(it).includes(it.color)?' ('+esc(it.color)+')':''} · ${stock(it)}</option>`).join('');
+  const body=`<div class="grp">${fr('Name',`<input id="j-name" value="${esc(pj.name)}" autocomplete="off">`)}${fr('Drucker',`<select id="j-printer">${prOpts(pj.printer)}</select>`)}${plateSel}${fr('Gedruckt',`<input id="j-pct" inputmode="numeric" value="${esc(pj.pct)}"><span class="u">%</span>`)}</div>
+<p class="gf">Bei einem abgebrochenen Druck trägst du ein, wie viel Prozent fertig geworden sind.</p>
+<div class="gh">Filament laut Druckdatei</div><div class="grp">${pj.rows.length?pj.rows.map((r,i)=>`<div class="pr-row"><span class="sw2" style="background:${safeHex(r.f.color)}"></span><div><div class="nm" id="jg-${i}">${esc(r.f.material||r.f.type||'Filament')}</div><div class="ms">${r.f.color?esc(colorName(r.f.color))+' laut Datei':''}</div></div><select class="pill" data-j="${i}" aria-label="Rolle">${opts(r)}</select><div class="after" id="ja-${i}"></div></div>`).join(''):'<div class="fr ta"><span class="ms">Für diese Platte steht kein Filament in der Datei.</span></div>'}</div>
+${S.items.some(i=>i.cat==='filament')?'':'<p class="gf">Du hast noch keine Filamentrollen angelegt. Lege sie zuerst im Lager an, dann kann die App abbuchen.</p>'}
+<div class="tot"><span id="j-sum"></span><b id="j-cost"></b></div>
+<button class="cap lg bigbtn" data-act="jbook" id="j-book">Verbrauch abbuchen</button>`;
+  pane.innerHTML=sheet('Druck',tb('close','Abbrechen'),tb('jbook','Abbuchen','b'),body);
+  updPrint();
+}
+function updPrint(){
+  if(!pj)return;const pct=Math.max(0,Math.min(100,num(pj.pct,100)))/100,work=new Map();let g=0,cost=0;
+  pj.rows.forEach((r,i)=>{
+    const gg=Math.round(r.f.g*pct*10)/10;g+=gg;
+    const t=$('#jg-'+i);if(t)t.textContent=`${r.f.material||r.f.type||'Filament'} · ${fmtG(gg)}`;
+    const a=$('#ja-'+i);if(!a)return;
+    if(!r.itemId){a.textContent='Wird nicht abgebucht.';return}
+    const it=work.get(r.itemId)||S.items.find(x=>x.id===r.itemId);if(!it){a.textContent='';return}
+    const c=consume(it,gg),after={...it,qty:c.qty,openG:c.openG},cc=gg/net(it)*num(it.price);cost+=cc;work.set(r.itemId,after);
+    a.textContent=(c.short?`Achtung: Es fehlen ${nf0.format(c.short)} g auf Lager. `:'')+`Danach noch ${stock(after)}${num(it.price)?' · '+eur.format(cc):''}`;
+  });
+  const s=$('#j-sum'),k=$('#j-cost');if(s)s.textContent=`${fmtG(Math.round(g*10)/10)} Filament${pct<1?' ('+Math.round(pct*100)+' % gedruckt)':''}`;if(k)k.textContent=eur.format(cost);
+}
+async function bookPrint(){
+  if(!pj)return;const pct=Math.max(0,Math.min(100,num(pj.pct,100)))/100,now=Date.now(),changes=[],used=[],work=new Map();
+  for(const r of pj.rows){
+    if(!r.itemId)continue;const orig=S.items.find(i=>i.id===r.itemId);const it=work.get(r.itemId)||orig;if(!it)continue;
+    const g=Math.round(r.f.g*pct*10)/10;if(g<=0)continue;
+    const c=consume(it,g);if(!work.has(r.itemId))changes.push({col:'items',id:r.itemId,prev:strip(orig)});
+    work.set(r.itemId,{...it,qty:c.qty,openG:c.openG,updatedAt:now});
+    used.push({itemId:r.itemId,name:label(it),g,hex:safeHex(it.hex),type:r.f.type,cost:Math.round(g/net(it)*num(it.price)*100)/100});
+  }
+  if(!used.length){toast('Wähle mindestens eine Rolle zum Abbuchen.');return}
+  pane.querySelectorAll('[data-act=jbook]').forEach(b=>b.disabled=true);
+  const g=Math.round(used.reduce((s,u)=>s+u.g,0)*10)/10,cost=Math.round(used.reduce((s,u)=>s+u.cost,0)*100)/100,jid=uid('j');
+  try{
+    for(const [id,d] of work)await put('items',id,strip(d));
+    await put('prints',jid,{name:pj.name||'Druck',date:today(),printer:pj.printer||'all',pct:Math.round(pct*100),g,cost,used,createdAt:now});
+    changes.push({col:'prints',id:jid,prev:null});
+  }catch(e){pane.querySelectorAll('[data-act=jbook]').forEach(b=>b.disabled=false);return}
+  setUndo(changes,`${fmtG(g)} abgebucht${cost?' · '+eur.format(cost):''}`);closeDlg();
+}
+function renderUse(){
+  const el=$('#v-verbrauch'),ps=[...S.prints].sort((a,b)=>num(b.createdAt)-num(a.createdAt));
+  const btn=`<button class="cap lg" data-act="print">${ICON.layers}Druck abbuchen</button>`;
+  if(!ps.length){el.innerHTML=`<div class="empty"><div><h2>Noch keine Drucke</h2><p>Öffne nach dem Slicen die Druckdatei (.3mf oder .gcode) in der App. Sie liest aus, wie viel Gramm von welcher Farbe gebraucht werden, bucht es von deinen Rollen ab und rechnet die Kosten aus.</p><div class="acts">${btn}</div></div><div>${emptyArt()}</div></div>`;return}
+  const mo=today().slice(0,7),pm=ps.filter(p=>String(p.date||'').startsWith(mo));
+  const wd=(c,ic,l,v)=>`<div class="wd"><div class="wh"><span class="wi" style="--c:${c}">${ic}</span>${l}</div><b>${v}</b></div>`;
+  el.innerHTML=`<div class="wds">${wd('var(--blue)',ICON.layers,'Drucke diesen Monat',pm.length)+wd('var(--indigo)',ICON.kg,'Verbraucht diesen Monat',fmtG(Math.round(pm.reduce((s,p)=>s+num(p.g),0))))+wd('var(--green)',ICON.euro,'Kosten diesen Monat',eur.format(pm.reduce((s,p)=>s+num(p.cost),0)))+wd('var(--orange)',ICON.euro,'Kosten insgesamt',eur.format(ps.reduce((s,p)=>s+num(p.cost),0)))}</div><div style="margin:0 0 18px">${btn}</div>`+ps.map(p=>{
+    const u=Array.isArray(p.used)?p.used:[];
+    return `<details class="ord"><summary><span style="display:flex;gap:12px;align-items:center;min-width:0"><span class="dots">${u.slice(0,4).map(x=>`<i class="dot" style="background:${safeHex(x.hex)}"></i>`).join('')}</span><span style="min-width:0"><span class="nm" style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(p.name||'Druck')}</span><span class="ms" style="display:block">${esc(fmtDate(p.date))} · ${esc(prName(S.printers.some(x=>x.id===p.printer)?p.printer:'all'))}${num(p.pct)<100?' · abgebrochen bei '+num(p.pct)+' %':''}</span></span></span><b>${eur.format(num(p.cost))}</b>${ICON.chev}</summary><div class="ordin"><div class="scroll"><table><thead><tr><th>Rolle</th><th class="r">Menge</th><th class="r">Kosten</th></tr></thead><tbody>${u.map(x=>`<tr><td>${esc(x.name)}</td><td class="r">${fmtG(num(x.g))}</td><td class="r">${eur.format(num(x.cost))}</td></tr>`).join('')}<tr><td><b>Gesamt</b></td><td class="r"><b>${fmtG(num(p.g))}</b></td><td class="r"><b>${eur.format(num(p.cost))}</b></td></tr></tbody></table></div><div class="ofoot"><button class="tb red" data-act="jdel" data-id="${esc(p.id)}">Eintrag löschen</button><span class="ms">Die Rollen werden dabei nicht zurückgebucht.</span></div></div></details>`;
+  }).join('');
+}
+
 /* ---------- Einstellungen, Sicherung ---------- */
 function openSettings(){
   cur='settings';
@@ -741,7 +1102,7 @@ function openSettings(){
 <p class="gf">Deine Daten liegen dann in einem geheimen Gist in deinem GitHub-Konto. Geheim heißt: nicht auffindbar, aber wer den genauen Link kennt, kann ihn lesen. Den Token trägst du auf jedem Gerät einmal ein. Er bleibt nur auf dem jeweiligen Gerät gespeichert.</p>
 <div class="gh">Screenshots auslesen</div><div class="grp">${fr('API-Schlüssel',`<input id="c-key" type="password" value="${esc(cfg.key)}" placeholder="sk-ant-…" autocomplete="off" autocapitalize="off" spellcheck="false">`)}${fr('Modell',`<select id="c-model">${MODELS.map(([v,t])=>`<option value="${v}"${cfg.model===v?' selected':''}>${t}</option>`).join('')}</select>`)}</div>
 <div class="grp"><button class="gb" data-act="ckey">Schlüssel sichern</button></div>
-<p class="gf">Den Schlüssel bekommst du in der Anthropic Console (console.anthropic.com). Jede ausgelesene Bestellung kostet meist wenige Cent von deinem API-Guthaben. Ohne Schlüssel trägst du Bestellungen von Hand ein.</p>
+<p class="gf">Den Schlüssel bekommst du in der Anthropic Console (console.anthropic.com). Jede ausgelesene Bestellung kostet meist wenige Cent von deinem API-Guthaben. Ohne Schlüssel nutzt die App die kostenlose Texterkennung auf deinem Gerät. Die ist ungenauer, du musst öfter nachbessern.</p>
 <div class="gh">Daten</div><div class="grp"><button class="gb" data-act="cexport">Sicherung exportieren</button><button class="gb" data-act="import">Daten importieren</button></div>
 <p class="gf">Auf diesem Gerät: ${S.items.length} Artikel, ${S.orders.length} Bestellungen, ${S.printers.length} Drucker. Beim Import werden die Einträge aus der Datei übernommen, gleiche Einträge werden aktualisiert.</p>`;
   const st=dlg.classList.contains('on')?pane.scrollTop:0;
@@ -755,7 +1116,7 @@ async function connect(){
   toast(syncErr||'Verbunden. Deine Daten werden ab jetzt abgeglichen.');
 }
 async function exportData(){
-  const doc={app:'filamentlager',v:1,exportedAt:new Date().toISOString(),items:S.items,printers:S.printers,orders:S.orders};
+  const doc={app:'filamentlager',v:1,exportedAt:new Date().toISOString(),items:S.items,printers:S.printers,orders:S.orders,prints:S.prints};
   const name='filamentlager-sicherung-'+today()+'.json',blob=new Blob([JSON.stringify(doc,null,1)],{type:'application/json'});
   try{const f=new File([blob],name,{type:'application/json'});if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});return}}catch(e){if(e&&e.name==='AbortError')return}
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},3000);
@@ -805,7 +1166,7 @@ async function copyList(){
   const t=S.items.filter(low).map(i=>`- ${label(i)}${i.brand?' ('+i.brand+')':''}: noch ${stock(i)}${i.shop?', Shop: '+i.shop:''}${num(i.price)?', zuletzt '+eur.format(num(i.price)):''}`).join('\n');
   try{await navigator.clipboard.writeText('Einkaufsliste 3D-Druck\n'+t);toast('Einkaufsliste kopiert')}catch(e){toast('Kopieren wurde vom Browser blockiert.')}
 }
-function setView(v,push){S.view=['lager','bestellungen','drucker'].includes(v)?v:'lager';if(push&&location.hash!=='#'+S.view){try{history.replaceState(null,'','#'+S.view)}catch(e){location.hash=S.view}}render();if(push)scrollTo({top:0})}
+function setView(v,push){S.view=['lager','bestellungen','verbrauch','drucker'].includes(v)?v:'lager';if(push&&location.hash!=='#'+S.view){try{history.replaceState(null,'','#'+S.view)}catch(e){location.hash=S.view}}render();if(push)scrollTo({top:0})}
 
 /* ---------- Ereignisse ---------- */
 document.addEventListener('click',async e=>{
@@ -832,11 +1193,11 @@ document.addEventListener('click',async e=>{
     case 'undo':doUndo();break;
     case 'copylist':copyList();break;
     case 'isave':saveItem();break;
-    case 'idel':case 'pdel':case 'odel':{
+    case 'idel':case 'pdel':case 'odel':case 'jdel':{
       if(!arm(b))break;
-      const col=a==='idel'?'items':a==='pdel'?'printers':'orders',o=S[col].find(x=>x.id===id);if(!o)break;
+      const col=a==='idel'?'items':a==='pdel'?'printers':a==='jdel'?'prints':'orders',o=S[col].find(x=>x.id===id);if(!o)break;
       try{await drop(col,id)}catch(err){break}
-      setUndo([{col,id,prev:strip(o)}],'Gelöscht');if(a!=='odel')closeDlg();break}
+      setUndo([{col,id,prev:strip(o)}],'Gelöscht');if(a!=='odel'&&a!=='jdel')closeDlg();break}
     case 'umode':{const w=b.dataset.m==='weigh';$('#m-use').hidden=w;$('#m-weigh').hidden=!w;pane.querySelectorAll('.sc button').forEach(t=>t.setAttribute('aria-selected',String(t===b)));const f=$(w?'#u-w':'#u-g');if(f)f.focus();break}
     case 'preset':$('#u-g').value=b.dataset.v;break;
     case 'usave':saveUse();break;
@@ -851,6 +1212,8 @@ document.addEventListener('click',async e=>{
     case 'radd':{scanRows.push(normRow({cat:'filament',qty:1}));const st=pane.scrollTop;renderScan('review');pane.scrollTop=st;const r=pane.querySelectorAll('.rv'),l=r[r.length-1];if(l){l.scrollIntoView({block:'center'});l.querySelector('[data-f=name]').focus({preventScroll:true})}break}
     case 'rdel':{const st=pane.scrollTop;scanRows.splice(+b.dataset.i,1);renderScan('review');pane.scrollTop=st;break}
     case 'sbook':bookScan();break;
+    case 'print':openPrint();break;
+    case 'jbook':bookPrint();break;
   }
 });
 dlg.addEventListener('click',e=>{if(e.target===dlg)closeDlg()});
@@ -860,6 +1223,10 @@ pane.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('#u-g,#
 pane.addEventListener('change',e=>{
   const t=e.target;
   if(t.id==='f-cat')syncForm(true);
+  if(t.id==='j-file'){const f=t.files[0];t.value='';if(f)loadPrintFile(f)}
+  if(t.id==='j-plate'&&pj){pj.plate=t.value;buildRows();renderPrint()}
+  if(t.id==='j-printer'&&pj)pj.printer=t.value;
+  if(t.dataset.j!=null&&pj){pj.rows[+t.dataset.j].itemId=t.value;updPrint()}
   if(t.id==='s-files'){scanFiles=[...t.files].filter(f=>/^image\//.test(f.type)||!f.type).slice(0,MAXIMG);scanErr='';setThumbs()}
   const rv=t.closest('.rv');
   if(rv&&t.dataset.f==='cat'){const r=scanRows[+rv.dataset.i];r.cat=t.value;if(isAmt(r.cat)&&!r.netG)r.netG=1000;r.target=findMatch(r);const st=pane.scrollTop;renderScan('review');pane.scrollTop=st}
@@ -869,6 +1236,8 @@ pane.addEventListener('input',e=>{
   if(rv&&t.dataset.f&&t.dataset.f!=='cat'){const r=scanRows[+rv.dataset.i];r[t.dataset.f]=t.value;if(t.dataset.f==='color'){const h=colorHex(t.value);if(h){r.hex=h;const sw=rv.querySelector('[data-f=hex]');if(sw)sw.value=h}}updTotal()}
   if(t.id==='f-color'){const h=colorHex(t.value);if(h)$('#f-hex').value=h}
   if(t.dataset.m){scanMeta[t.dataset.m]=t.value;updTotal()}
+  if(t.id==='j-pct'&&pj){pj.pct=t.value;updPrint()}
+  if(t.id==='j-name'&&pj)pj.name=t.value;
 });
 pane.addEventListener('dragover',e=>{const d=e.target.closest('.drop');if(d){e.preventDefault();d.classList.add('over')}});
 pane.addEventListener('dragleave',e=>{const d=e.target.closest('.drop');if(d)d.classList.remove('over')});
@@ -876,6 +1245,14 @@ pane.addEventListener('drop',e=>{const d=e.target.closest('.drop');if(!d)return;
 $('#imp').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)importFile(f)});
 $('#q').addEventListener('input',e=>{S.q=e.target.value;renderLager()});
 $('#prsel').addEventListener('change',e=>{S.pr=e.target.value;renderLager()});
+addEventListener('dragover',e=>{if(!dlg.classList.contains('on')&&e.dataTransfer&&[...e.dataTransfer.types].includes('Files'))e.preventDefault()});
+addEventListener('drop',e=>{
+  if(dlg.classList.contains('on')&&cur!=='print')return;
+  const fs=[...(e.dataTransfer&&e.dataTransfer.files||[])];if(!fs.length)return;e.preventDefault();
+  const pf=fs.find(f=>/\.(3mf|gcode|gco|g)$/i.test(f.name));
+  if(pf){loadPrintFile(pf);return}
+  const im=fs.filter(f=>/^image\//.test(f.type));if(im.length&&!dlg.classList.contains('on')){openScan();scanFiles=im.slice(0,MAXIMG);setThumbs()}
+});
 addEventListener('hashchange',()=>setView(location.hash.slice(1),false));
 
 /* ---------- Start ---------- */
